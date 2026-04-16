@@ -1,22 +1,30 @@
 import { useState } from "react";
-import { API } from "../api";
+import { signupUser } from "../api";
 
 export default function Signup() {
-  const [form, setForm] = useState({ name:"", email:"", password:"" });
+  const [form, setForm] = useState({ name: "", email: "", password: "" });
 
-  const submit = async () => {
-    await API.post("/auth/signup", form);
-    alert("Signup success");
+  const submit = async (e) => {
+    e.preventDefault();
+    await signupUser(form);
+    alert("Check email to verify");
   };
 
   return (
-    <div className="flex h-screen items-center justify-center">
-      <div className="p-6 shadow-lg rounded-xl w-80">
-        <input placeholder="Name" className="input" onChange={e=>setForm({...form,name:e.target.value})}/>
-        <input placeholder="Email" className="input" onChange={e=>setForm({...form,email:e.target.value})}/>
-        <input type="password" placeholder="Password" className="input" onChange={e=>setForm({...form,password:e.target.value})}/>
-        <button onClick={submit} className="btn">Signup</button>
-      </div>
+    <div className="h-screen flex items-center justify-center">
+      <form onSubmit={submit} className="p-6 shadow w-80">
+        <input className="border p-2 w-full mb-2" placeholder="Name"
+          onChange={(e) => setForm({ ...form, name: e.target.value })} />
+
+        <input className="border p-2 w-full mb-2" placeholder="Email"
+          onChange={(e) => setForm({ ...form, email: e.target.value })} />
+
+        <input className="border p-2 w-full mb-2" placeholder="Password"
+          type="password"
+          onChange={(e) => setForm({ ...form, password: e.target.value })} />
+
+        <button className="bg-blue-500 text-white w-full p-2">Signup</button>
+      </form>
     </div>
   );
 }

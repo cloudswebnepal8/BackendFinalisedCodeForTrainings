@@ -1,5 +1,6 @@
 import axios from "axios";
 
-export const API = axios.create({
-  baseURL: "https://testbackendnewlatest.onrender.com/api"
-});
+const API = "http://localhost:5000/api/auth";
+
+export const signupUser = (data) => axios.post(`${API}/signup`, data);
+export const loginUser = (data) => axios.post(`${API}/login`, data);
