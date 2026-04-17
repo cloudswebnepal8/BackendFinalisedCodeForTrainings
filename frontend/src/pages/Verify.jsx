@@ -8,7 +8,7 @@ export default function Verify() {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:5000/api/auth/verify/${token}`)
+      .get(`https://backend2-f845.onrender.com/api/auth/verify/${token}`)
       .then((res) => setMsg(res.data.message))
       .catch(() => setMsg("Invalid or expired token"));
   }, [token]);
