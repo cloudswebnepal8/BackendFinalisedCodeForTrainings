@@ -1,14 +1,18 @@
 import { useState } from "react";
 import { loginUser } from "../api";
+import { useNavigate } from "react-router-dom";
 
 export default function Login() {
   const [form, setForm] = useState({ email: "", password: "" });
+  const navigate = useNavigate();
 
   const submit = async (e) => {
     e.preventDefault();
     const res = await loginUser(form);
     localStorage.setItem("token", res.data.token);
     alert("Login success");
+
+    navigate("/dashboard");
   };
 
   return (
