@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { signupUser } from "../api";
+import { Link } from "react-router-dom";
 
 export default function Signup() {
   const [form, setForm] = useState({ name: "", email: "", password: "" });
@@ -24,6 +25,10 @@ export default function Signup() {
           onChange={(e) => setForm({ ...form, password: e.target.value })} />
 
         <button className="bg-blue-500 text-white w-full p-2">Signup</button>
+
+        <p className="text-center mt-4">
+          Already have an account? <Link to="/login" className="text-blue-500">Login</Link>
+        </p>
       </form>
     </div>
   );
